@@ -1,0 +1,30 @@
+{
+  "extensions": [".abap", ".md", ".wsdl", ".xml", ".txt", ".json", ".csv"],
+  "binary_extensions": [".docx", ".xlsx", ".png", ".jpg", ".gif"],
+  "content": [
+    { "pattern": "MY_RFC_DEST", "replacement": "<RFC_DEST>", "mode": "literal" },
+    { "pattern": "my-ecms-env-host", "replacement": "<ecms-env-host>", "mode": "literal" },
+    { "pattern": "myhost:8080", "replacement": "<HOST>:<PORT>", "mode": "literal" },
+    { "pattern": "C0001", "replacement": "<KUNNR>", "mode": "literal" },
+    { "pattern": "V0001", "replacement": "<VKORG>", "mode": "literal" },
+    { "pattern": "/MYNS/", "replacement": "Z", "mode": "literal" },
+    { "pattern": "(?<=[_Z])P_MOD(?=[_.]|$)", "replacement": "P_GEN", "mode": "regex" },
+    { "pattern": "(?<=[_Z])CODEA(?=[_.]|$)", "replacement": "MOD1", "mode": "regex" },
+    { "pattern": "(?<=[_Z])CODEB(?=[_.]|$)", "replacement": "MOD2", "mode": "regex" },
+    { "pattern": "(?<=[_Z])CODEC(?=[_.]|$)", "replacement": "MOD3", "mode": "regex" },
+    { "pattern": "(?<=[_Z])CODED(?=[_.]|$)", "replacement": "MOD4", "mode": "regex" },
+    { "pattern": "(?<=[_Z])CODEE(?=[_.]|$)", "replacement": "MOD5", "mode": "regex" },
+    { "pattern": "(?<=[_Z])CODEF(?=[_.]|$)", "replacement": "MOD6", "mode": "regex" },
+    { "pattern": "/CODEH/(bom|\\*)", "replacement": "/MOD7/$1", "mode": "regex" },
+    { "pattern": "https://sites\\.google\\.com/<Company>\\.com/risk-based-csv/pharma-it-csv-glosssary", "replacement": "<intranet-url>", "mode": "regex" },
+    { "pattern": "(<(?:[^:>]*:)?SenderBusinessSystemID>)(?:SYSACLNT100|SYSBCLNT100)(</(?:[^:>]*:)?SenderBusinessSystemID>)", "replacement": "$1<BUS_SYS_ID>$2", "mode": "regex" }
+  ],
+  "filenames": [
+    { "pattern": "^MYNS_", "replacement": "Z", "mode": "regex" },
+    { "pattern": "^MYNS_", "replacement": "Z", "mode": "regex" },
+    { "pattern": "P_MOD", "replacement": "P_GEN", "mode": "literal" }
+  ],
+  "folders": [
+    { "from": "Dev_MYNS", "to": "Dev_Z", "mode": "literal" }
+  ]
+}
